@@ -42,7 +42,7 @@ function brands(): Brand[] {
       sector: project.industry ?? project.sector,
       logo: project.logo,
       preview: project.screens?.[0]?.src,
-      href: `/projects#${project.id}`,
+      href: `/projects/${project.id}`,
     })),
     ...clients.map((client) => ({
       key: client.name,
