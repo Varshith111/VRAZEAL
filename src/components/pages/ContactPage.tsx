@@ -143,30 +143,38 @@ export function ContactPage() {
   const ready = useStageReady();
   const [fields, setFields] = useState<Fields>({ name: '', email: '', company: '', phone: '', details: '' });
   const [services, setServices] = useState<string[]>([]);
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const [error, setError] = useState('');
+  const sent = status === 'sent';
 
   const set = (key: keyof Fields) => (value: string) => setFields((previous) => ({ ...previous, [key]: value }));
 
-  /**
-   * There is no form backend yet, so the enquiry is composed as an email in
-   * the visitor's own mail app — nothing is claimed to be "sent" that wasn't.
-   */
-  const handleSubmit = (event: React.FormEvent) => {
+  /** Posts straight to /api/contact, which emails the studio inbox. */
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const lines = [
-      `Name: ${fields.name}`,
-      `Email: ${fields.email}`,
-      `Phone: ${fields.phone}`,
-      fields.company && `Company: ${fields.company}`,
-      services.length > 0 && `Interested in: ${services.join(', ')}`,
-      '',
-      fields.details,
-    ].filter((line) => line !== false && line !== '') as string[];
-    const subject = `New project enquiry${fields.company ? ` — ${fields.company}` : ''}`;
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
-      lines.join('\n'),
-    )}`;
-    setSent(true);
+    if (status === 'sending') return;
+    setStatus('sending');
+    setError('');
+    const website = (new FormData(event.currentTarget).get('website') as string | null) ?? '';
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...fields, services, website }),
+      });
+      const result = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (!response.ok || !result.ok) throw new Error(result.error || 'We could not send your message just now.');
+      setStatus('sent');
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'We could not send your message just now.');
+      setStatus('idle');
+    }
+  };
+
+  const reset = () => {
+    setFields({ name: '', email: '', company: '', phone: '', details: '' });
+    setServices([]);
+    setStatus('idle');
   };
 
   const rise = (delay: number) => ({
@@ -271,21 +279,18 @@ export function ContactPage() {
                       </svg>
                     </span>
                     <h2 className="mt-8 font-display text-[clamp(2rem,3.4vw,3rem)] font-medium leading-[1.02] tracking-[-0.045em]">
-                      Your email is ready to send.
+                      Thanks — your enquiry is in.
                     </h2>
                     <p className="mt-4 max-w-[44ch] text-[1rem] leading-[1.6] text-smoke">
-                      We opened your mail app with the enquiry filled in — just press send. If nothing opened, write to{' '}
-                      <a href={`mailto:${site.email}`} className="link-underline text-paper">
-                        {site.email}
-                      </a>{' '}
-                      directly.
+                      It has gone straight to our inbox. An engineer will reply to{' '}
+                      <span className="text-paper">{fields.email}</span> within one business day.
                     </p>
                     <button
                       type="button"
-                      onClick={() => setSent(false)}
+                      onClick={reset}
                       className="link-underline mt-8 self-start text-[0.9375rem] text-accent-bright"
                     >
-                      ← Back to the form
+                      ← Send another enquiry
                     </button>
                   </motion.div>
                 ) : (
@@ -298,6 +303,11 @@ export function ContactPage() {
                     transition={{ duration: 0.4 }}
                     className="space-y-10"
                   >
+                    {/* Left empty by people; bots fill it in. */}
+                    <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                      <label htmlFor="website">Website</label>
+                      <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                    </div>
                     <div className="flex items-center justify-between">
                       <p className="font-display text-[1.5rem] font-medium tracking-[-0.035em]">Start a project</p>
                       <span className="eyebrow">Takes ~2 minutes</span>
@@ -326,11 +336,32 @@ export function ContactPage() {
                       value={fields.details}
                       onChange={set('details')}
                     />
+                    <AnimatePresence initial={false}>
+                      {error && (
+                        <motion.p
+                          key="error"
+                          role="alert"
+                          initial={{ opacity: 0, y: -6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: 0.3 }}
+                          className="rounded-2xl border border-red-500/30 bg-red-500/[0.08] px-4 py-3 text-[0.875rem] leading-[1.5] text-paper"
+                        >
+                          {error} You can also email us at{' '}
+                          <a href={`mailto:${site.email}`} className="link-underline text-accent-bright">
+                            {site.email}
+                          </a>
+                          .
+                        </motion.p>
+                      )}
+                    </AnimatePresence>
                     <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                       <p className="max-w-[34ch] text-[0.8125rem] text-ash">
-                        Opens your email app with everything filled in. We never share your details.
+                        Goes straight to our inbox. We never share your details.
                       </p>
-                      <Button type="submit">Send enquiry</Button>
+                      <Button type="submit" disabled={status === 'sending'} aria-busy={status === 'sending'}>
+                        {status === 'sending' ? 'Sending…' : 'Send enquiry'}
+                      </Button>
                     </div>
                   </motion.form>
                 )}
