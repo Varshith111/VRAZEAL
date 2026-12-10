@@ -1,11 +1,8 @@
 import Image from 'next/image';
+import { ProjectCover } from '@/components/projects/ProjectCover';
+import styles from '@/components/projects/ProjectCover.module.css';
 import Link from 'next/link';
 import { projects } from '@/lib/content';
-
-const coverColors: Record<string, string> = {
-  flymeds: 'bg-[#bbdedb]',
-  'be-the-change': 'bg-[#ddcbb7]',
-};
 
 export function ProjectsPage() {
   return (
@@ -19,40 +16,32 @@ export function ProjectsPage() {
         </p>
       </header>
 
-      <ul className="grid gap-x-7 gap-y-12 md:grid-cols-2 xl:gap-x-10">
+      <ul className="grid gap-x-7 gap-y-9 md:grid-cols-2 xl:gap-x-10">
         {projects.map((project, index) => {
-          const screen = project.screens?.[0];
+          const [lead, detail] = project.screens ?? [];
           return (
             <li key={project.id} className="min-w-0">
-              <Link
-                href={`/projects/${project.id}`}
-                aria-label={`Read the ${project.client} case study`}
-                className="group block rounded-sm focus-visible:outline-offset-[6px]"
-              >
-                <div className={`relative isolate grid aspect-[4/3] place-items-center overflow-hidden rounded-sm ${coverColors[project.id] ?? 'bg-graphite'}`}>
-                  {screen && (
-                    <div className="relative aspect-video w-[85%] overflow-hidden rounded-[3px] bg-white shadow-[0_12px_24px_-12px_rgba(35,32,28,0.45)] motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:-translate-y-1">
-                      <Image
-                        src={screen.src}
-                        alt={screen.alt}
-                        fill
-                        priority={index === 0}
-                        sizes="(min-width: 768px) 40vw, 82vw"
-                        className="object-cover object-top"
-                      />
-                    </div>
-                  )}
+              <ProjectCover href={`/projects/${project.id}`} name={project.client} tone={project.id}>
+                <div className={styles.caption}>
+                  <p className={styles.category}>{project.industry ?? project.sector} · {project.year}</p>
+                  <h2 className={styles.title}>{project.client}</h2>
+                  <span aria-hidden className={styles.arrow}>↗</span>
                 </div>
-                <div className="mt-5 flex items-center justify-between gap-3">
-                  <div>
-                    <p className="mb-1.5 text-sm text-smoke">{project.industry ?? project.sector} · {project.year}</p>
-                    <h2 className="font-display text-[clamp(1.875rem,3.2vw,3.375rem)] font-medium leading-tight tracking-[-0.055em]">
-                      {project.client}
-                    </h2>
+                <div className={styles.stage}>
+                  <div className={styles.planes}>
+                    {detail && (
+                      <div className={styles.detail} aria-hidden="true">
+                        <Image src={detail.src} alt="" fill sizes="(min-width: 768px) 25vw, 55vw" className="object-cover object-top" />
+                      </div>
+                    )}
+                    {lead && (
+                      <div className={styles.lead}>
+                        <Image src={lead.src} alt={lead.alt} fill priority={index === 0} sizes="(min-width: 768px) 40vw, 86vw" className="object-cover object-top" />
+                      </div>
+                    )}
                   </div>
-                  <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-paper/25 text-xl transition-colors group-hover:bg-paper group-hover:text-ink group-focus-visible:bg-paper group-focus-visible:text-ink">↗</span>
                 </div>
-              </Link>
+              </ProjectCover>
             </li>
           );
         })}
