@@ -1,6 +1,4 @@
-import Image from 'next/image';
 import { ProjectCover } from '@/components/projects/ProjectCover';
-import styles from '@/components/projects/ProjectCover.module.css';
 import Link from 'next/link';
 import { projects } from '@/lib/content';
 
@@ -17,34 +15,18 @@ export function ProjectsPage() {
       </header>
 
       <ul className="grid gap-x-7 gap-y-9 md:grid-cols-2 xl:gap-x-10">
-        {projects.map((project, index) => {
-          const [lead, detail] = project.screens ?? [];
-          return (
-            <li key={project.id} className="min-w-0">
-              <ProjectCover href={`/projects/${project.id}`} name={project.client} tone={project.id}>
-                <div className={styles.caption}>
-                  <p className={styles.category}>{project.industry ?? project.sector} · {project.year}</p>
-                  <h2 className={styles.title}>{project.client}</h2>
-                  <span aria-hidden className={styles.arrow}>↗</span>
-                </div>
-                <div className={styles.stage}>
-                  <div className={styles.planes}>
-                    {detail && (
-                      <div className={styles.detail} aria-hidden="true">
-                        <Image src={detail.src} alt="" fill sizes="(min-width: 768px) 25vw, 55vw" className="object-cover object-top" />
-                      </div>
-                    )}
-                    {lead && (
-                      <div className={styles.lead}>
-                        <Image src={lead.src} alt={lead.alt} fill priority={index === 0} sizes="(min-width: 768px) 40vw, 86vw" className="object-cover object-top" />
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </ProjectCover>
-            </li>
-          );
-        })}
+        {projects.map((project, index) => (
+          <li key={project.id} className="min-w-0">
+            <ProjectCover
+              id={project.id}
+              name={project.client}
+              category={project.industry ?? project.sector}
+              year={project.year}
+              screens={project.screens?.slice(0, 2) ?? []}
+              priority={index === 0}
+            />
+          </li>
+        ))}
       </ul>
 
       <div className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-paper/20 pt-5 sm:mt-20">
