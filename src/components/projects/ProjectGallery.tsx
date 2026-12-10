@@ -62,7 +62,7 @@ export function ProjectGallery({ project }: { project: Project }) {
   const hidden = rest.length - visible.length;
 
   return (
-    <section className="pt-16 lg:pt-20">
+    <section className="overflow-x-clip pt-16 lg:pt-20">
       <LeadShot shot={lead} />
 
       <div className="shell mt-16 lg:mt-24">
@@ -181,6 +181,9 @@ function Shot({ shot, direction }: { shot: Shot; direction: number }) {
   const { scrollYProgress } = useScroll({ target: frame, offset: ['start end', 'end start'] });
   // Hold the unaltered screenshot near the centre so interface text is easy to read.
   const stops = [0, 0.42, 0.6, 1];
+  const frameX = useTransform(scrollYProgress, [0, 0.12, 0.46, 1], [
+    `${-direction * 82}%`, `${-direction * 62}%`, '0%', '0%',
+  ]);
   const rotateY = useTransform(scrollYProgress, stops, [direction * 12, 0, 0, direction * -5]);
   const rotateX = useTransform(scrollYProgress, stops, [8, 0, 0, -4]);
   const frameY = useTransform(scrollYProgress, stops, [32, 0, 0, -16]);
@@ -192,7 +195,7 @@ function Shot({ shot, direction }: { shot: Shot; direction: number }) {
       <div ref={frame} style={{ perspective: 1000 }}>
         <motion.div
           className="motion-reduce:!transform-none overflow-hidden rounded-[18px] border border-paper/10 bg-carbon shadow-[0_40px_100px_-50px_var(--shadow-c)]"
-          style={reduced ? undefined : { rotateX, rotateY, y: frameY }}
+          style={reduced ? undefined : { x: frameX, rotateX, rotateY, y: frameY }}
         >
           <div className="flex items-center gap-3 border-b border-hair px-4 py-3">
             <span className="flex gap-1.5" aria-hidden>
