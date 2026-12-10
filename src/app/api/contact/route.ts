@@ -9,9 +9,7 @@ import { site } from '@/lib/site';
  *   RESEND_API_KEY      required — a Resend API key.
  *   CONTACT_TO_EMAIL    optional — where enquiries go. Defaults to site.email.
  *   CONTACT_FROM_EMAIL  optional — the sender, e.g. "VRAZEAL <website@vrazeal.in>".
- *                       Needs vrazeal.in verified in Resend. Until then the
- *                       default onboarding@resend.dev sender is used, which
- *                       Resend only delivers to the account owner's own address.
+ *                       Verify the sender domain in Resend before deployment.
  */
 
 export const dynamic = 'force-dynamic';
@@ -51,6 +49,8 @@ export async function POST(request: Request) {
     return fail(400, 'Something went wrong reading the form. Please try again.');
   }
 
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return fail(400, 'Please check the form and try again.');
+
   // Bots fill every field, including the one people never see. Tell them it worked.
   if (text(body.website, 200)) return NextResponse.json({ ok: true });
 
@@ -68,7 +68,7 @@ export async function POST(request: Request) {
 
   if (!name) return fail(400, 'Please add your name.');
   if (!EMAIL.test(email)) return fail(400, 'Please enter a valid email address.');
-  if (!PHONE.test(phone) || phone.replace(/\D/g, '').length < 7) return fail(400, 'Please enter a valid phone number.');
+  if (phone && (!PHONE.test(phone) || phone.replace(/\D/g, '').length < 7)) return fail(400, 'Please enter a valid phone number.');
   if (!details) return fail(400, 'Please tell us a little about the project.');
 
   const key = process.env.RESEND_API_KEY;
@@ -80,7 +80,7 @@ export async function POST(request: Request) {
   const rows: [string, string][] = [
     ['Name', name],
     ['Email', email],
-    ['Phone', phone],
+    ...(phone ? ([['Phone', phone]] as [string, string][]) : []),
     ...(company ? ([['Company', company]] as [string, string][]) : []),
     ...(services.length ? ([['Interested in', services.join(', ')]] as [string, string][]) : []),
   ];
@@ -98,7 +98,7 @@ export async function POST(request: Request) {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: process.env.CONTACT_FROM_EMAIL || 'VRAZEAL Website <onboarding@resend.dev>',
+        from: process.env.CONTACT_FROM_EMAIL || 'VRAZEAL Website <website@vrazeal.in>',
         to: [process.env.CONTACT_TO_EMAIL || site.email],
         reply_to: email,
         subject,

@@ -141,14 +141,14 @@ function CaseStudy({ project, index }: { project: Project; index: number }) {
             <p className="eyebrow flex items-center gap-3">
               <span className="text-paper">03</span>
               <span className="h-px w-8 bg-paper/25" />
-              Impact
+              Project facts
             </p>
             <MaskText
               className="mt-8 text-h2 font-medium"
               lines={[
-                'What it',
+                'The project',
                 <>
-                  <span className="accent-serif">delivers</span>
+                  <span className="accent-serif">in numbers</span>
                   <span className="text-accent">.</span>
                 </>,
               ]}
