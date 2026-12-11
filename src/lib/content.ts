@@ -675,11 +675,4 @@ export const clients: Client[] = [
     preview: 'https://picsum.photos/seed/vrazeal-uma/1600/1000',
     plate: true,
   },
-  {
-    name: 'The Creative Creeps',
-    sector: 'Creative studio',
-    logo: { src: '/work/clients/the-creative-creeps.webp', width: 577, height: 640 },
-    preview: 'https://picsum.photos/seed/vrazeal-tcc/1600/1000',
-    plate: true,
-  },
 ];
