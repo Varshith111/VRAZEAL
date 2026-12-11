@@ -650,7 +650,7 @@ export type Client = {
   sector: string;
   logo: { src: string; width: number; height: number };
   /** Website screenshot revealed on hover. */
-  preview: string;
+  preview?: string;
   /** Put a white card behind the logo on the dark theme (for dark-ink logos). */
   plate?: boolean;
 };
@@ -661,6 +661,11 @@ export type Client = {
  * each with a screenshot of that brand's website (e.g. /work/clients/cibilon-site.webp).
  */
 export const clients: Client[] = [
+  {
+    name: 'Baby Pearls',
+    sector: 'Brand partner',
+    logo: { src: '/work/clients/baby-pearls.png', width: 210, height: 164 },
+  },
   {
     name: 'Cibilon',
     sector: 'Fintech',
