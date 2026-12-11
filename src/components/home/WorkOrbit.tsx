@@ -49,7 +49,6 @@ function brands(): Brand[] {
       name: client.name,
       sector: client.sector,
       logo: client.logo,
-      preview: client.preview,
     })),
   ];
 }

@@ -353,7 +353,7 @@ export const projects: Project[] = [
     logo: { src: '/work/flymeds/logo.png', width: 726, height: 160 },
     sector: 'Online pharmacy & healthcare e-commerce',
     year: '2026',
-    title: 'A full-stack online pharmacy for affordable healthcare across India.',
+    title: 'Patients upload a prescription. A pharmacist reviews it and builds a cart the patient can check out online.',
     problem:
       'Priyanka Generic Medical Store needed to take its pharmacy online across India — making medicine discovery, prescription-based ordering and access to affordable generic alternatives convenient, transparent and secure.',
     solution:
@@ -402,7 +402,7 @@ export const projects: Project[] = [
     logo: { src: '/work/clients/be-the-change.webp', width: 384, height: 384 },
     sector: 'Botanical skincare & home-care e-commerce',
     year: '2026',
-    title: 'A calm, editorial storefront for a small-batch botanical skincare brand.',
+    title: 'Shoppers can browse the brand’s four product ranges, choose a size and order directly from Be The Change.',
     problem:
       'Be The Change, a Hyderabad brand making small-batch skincare, hair care and plant-based household products, needed an online store that felt as considered as its products — and let customers shop the full range directly.',
     solution:
@@ -657,8 +657,7 @@ export type Client = {
 
 /**
  * Brands we have worked with, shown around the lead project in the home-page
- * collage. NOTE: the `preview` images are temporary placeholders — replace
- * each with a screenshot of that brand's website (e.g. /work/clients/cibilon-site.webp).
+ * collage.
  */
 export const clients: Client[] = [
   {
@@ -670,14 +669,12 @@ export const clients: Client[] = [
     name: 'Cibilon',
     sector: 'Fintech',
     logo: { src: '/work/clients/cibilon.webp', width: 640, height: 636 },
-    preview: 'https://picsum.photos/seed/vrazeal-cibilon/1600/1000',
     plate: true,
   },
   {
     name: 'Uma Swagruha Foods',
     sector: 'Food & retail',
     logo: { src: '/work/clients/uma-swagruha-foods.webp', width: 634, height: 640 },
-    preview: 'https://picsum.photos/seed/vrazeal-uma/1600/1000',
     plate: true,
   },
 ];

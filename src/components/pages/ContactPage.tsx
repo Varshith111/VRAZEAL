@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { track } from '@vercel/analytics';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FaqSection } from '@/components/home/FaqSection';
 import { MaskText } from '@/components/motion/MaskText';
@@ -168,7 +169,9 @@ export function ContactPage() {
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : 'We could not send your message just now.');
       setStatus('idle');
+      return;
     }
+    track('Enquiry submitted');
   };
 
   const reset = () => {
@@ -258,6 +261,7 @@ export function ContactPage() {
                 {sent ? (
                   <motion.div
                     key="sent"
+                    role="status"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
@@ -282,7 +286,7 @@ export function ContactPage() {
                       Thanks — your enquiry is in.
                     </h2>
                     <p className="mt-4 max-w-[44ch] text-[1rem] leading-[1.6] text-smoke">
-                      It has gone straight to our inbox. An engineer will reply to{' '}
+                      An engineer will reply to{' '}
                       <span className="text-paper">{fields.email}</span> within one business day.
                     </p>
                     <button
@@ -316,7 +320,7 @@ export function ContactPage() {
                       <Field id="name" label="Your name" required autoComplete="name" value={fields.name} onChange={set('name')} />
                       <Field id="email" label="Email" type="email" required autoComplete="email" value={fields.email} onChange={set('email')} />
                       <Field id="company" label="Company" autoComplete="organization" value={fields.company} onChange={set('company')} />
-                      <Field id="phone" label="Phone" type="tel" required autoComplete="tel" value={fields.phone} onChange={set('phone')} />
+                      <Field id="phone" label="Phone (optional)" type="tel" autoComplete="tel" value={fields.phone} onChange={set('phone')} />
                     </div>
                     <Chips
                       legend="What do you need?"
@@ -357,7 +361,7 @@ export function ContactPage() {
                     </AnimatePresence>
                     <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                       <p className="max-w-[34ch] text-[0.8125rem] text-ash">
-                        Goes straight to our inbox. We never share your details.
+                        We’ll use these details to reply to your enquiry.
                       </p>
                       <Button type="submit" disabled={status === 'sending'} aria-busy={status === 'sending'}>
                         {status === 'sending' ? 'Sending…' : 'Send enquiry'}
