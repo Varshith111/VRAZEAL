@@ -247,6 +247,104 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+{
+  "id": "the-creative-creeps",
+  "client": "The Creative Creeps",
+  "industry": "Creative studio",
+  "sector": "Branding and creative services",
+  "year": "2026",
+  "title": "A bold digital presence for a creative studio, built around expressive typography and a playful identity.",
+  "problem": "Present the studio’s personality, process and services in one coherent digital experience.",
+  "solution": "A website that brings together a distinctive home page, studio introduction, four-phase process and detailed presentations of six creative services.",
+  "outcome": [
+    {
+      "value": "6",
+      "label": "Service disciplines presented"
+    },
+    {
+      "value": "4",
+      "label": "Phases in the studio process"
+    }
+  ],
+  "stack": [],
+  "visual": "identity",
+  "services": [
+    "Website Development"
+  ],
+  "logo": {
+    "src": "/work/clients/the-creative-creeps.webp",
+    "width": 577,
+    "height": 640
+  },
+  "screens": [
+    {
+      "src": "/work/the-creative-creeps/home.png",
+      "label": "Home",
+      "alt": "The Creative Creeps home website section",
+      "caption": "Home section of The Creative Creeps website."
+    },
+    {
+      "src": "/work/the-creative-creeps/studio-philosophy.png",
+      "label": "Studio philosophy",
+      "alt": "The Creative Creeps studio philosophy website section",
+      "caption": "Studio philosophy section of The Creative Creeps website."
+    },
+    {
+      "src": "/work/the-creative-creeps/process.png",
+      "label": "Process",
+      "alt": "The Creative Creeps process website section",
+      "caption": "Process section of The Creative Creeps website."
+    },
+    {
+      "src": "/work/the-creative-creeps/services.png",
+      "label": "Services",
+      "alt": "The Creative Creeps services website section",
+      "caption": "Services section of The Creative Creeps website."
+    },
+    {
+      "src": "/work/the-creative-creeps/brand-identity.png",
+      "label": "Brand identity",
+      "alt": "The Creative Creeps brand identity website section",
+      "caption": "Brand identity section of The Creative Creeps website."
+    },
+    {
+      "src": "/work/the-creative-creeps/digital-campaigns.png",
+      "label": "Digital campaigns",
+      "alt": "The Creative Creeps digital campaigns website section",
+      "caption": "Digital campaigns section of The Creative Creeps website."
+    },
+    {
+      "src": "/work/the-creative-creeps/web-design-and-development.png",
+      "label": "Web design and development",
+      "alt": "The Creative Creeps web design and development website section",
+      "caption": "Web design and development section of The Creative Creeps website."
+    },
+    {
+      "src": "/work/the-creative-creeps/social-media-management.png",
+      "label": "Social media management",
+      "alt": "The Creative Creeps social media management website section",
+      "caption": "Social media management section of The Creative Creeps website."
+    },
+    {
+      "src": "/work/the-creative-creeps/social-content.png",
+      "label": "Social content",
+      "alt": "The Creative Creeps social content website section",
+      "caption": "Social content section of The Creative Creeps website."
+    },
+    {
+      "src": "/work/the-creative-creeps/packaging-design.png",
+      "label": "Packaging design",
+      "alt": "The Creative Creeps packaging design website section",
+      "caption": "Packaging design section of The Creative Creeps website."
+    },
+    {
+      "src": "/work/the-creative-creeps/about.png",
+      "label": "About",
+      "alt": "The Creative Creeps about website section",
+      "caption": "About section of The Creative Creeps website."
+    }
+  ]
+},
   {
     id: 'flymeds',
     client: 'FlyMeds',
@@ -551,6 +649,8 @@ export type Client = {
   /** Industry shown in the collage's rotating "across" tile. */
   sector: string;
   logo: { src: string; width: number; height: number };
+  /** Website screenshot revealed on hover. */
+  preview?: string;
   /** Put a white card behind the logo on the dark theme (for dark-ink logos). */
   plate?: boolean;
 };
@@ -561,6 +661,11 @@ export type Client = {
  */
 export const clients: Client[] = [
   {
+    name: 'Baby Pearls',
+    sector: 'Brand partner',
+    logo: { src: '/work/clients/baby-pearls.png', width: 210, height: 164 },
+  },
+  {
     name: 'Cibilon',
     sector: 'Fintech',
     logo: { src: '/work/clients/cibilon.webp', width: 640, height: 636 },
@@ -570,12 +675,6 @@ export const clients: Client[] = [
     name: 'Uma Swagruha Foods',
     sector: 'Food & retail',
     logo: { src: '/work/clients/uma-swagruha-foods.webp', width: 634, height: 640 },
-    plate: true,
-  },
-  {
-    name: 'The Creative Creeps',
-    sector: 'Creative studio',
-    logo: { src: '/work/clients/the-creative-creeps.webp', width: 577, height: 640 },
     plate: true,
   },
 ];

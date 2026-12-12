@@ -91,7 +91,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#050506',
+  themeColor: '#F6F6F3',
   colorScheme: 'dark light',
   width: 'device-width',
   initialScale: 1,
@@ -121,7 +121,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="light"
       // The head script may switch the theme before React hydrates.
       suppressHydrationWarning
       className={`${display.variable} ${sans.variable} ${serif.variable} ${mono.variable}`}
